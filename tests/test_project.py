@@ -244,7 +244,9 @@ def test_save_project_transaction_partial(tmp_path, caplog):
     project = Project(fpath=project_location, author="root")
     with project.log(name="My experiment") as exp:
         exp.log_artifact(name="should-work", value={"key": "value"}, handler="json")
-        exp.log_artifact(name="should-not-work", value=int, handler="json")
+    with project.log(name="My second experiment") as exp2:
+        exp2.log_artifact(name="should-work", value={"key": "value2"}, handler="json")
+        exp2.log_artifact(name="should-not-work", value=int, handler="json")
 
     with (
         pytest.raises(SaveError) as excinfo,
@@ -256,10 +258,12 @@ def test_save_project_transaction_partial(tmp_path, caplog):
     assert caplog.record_tuples[-2] == (
         "lazyscribe.project",
         logging.DEBUG,
-        f"Successfully wrote 'should-work' to {(location / exp.slug / exp.artifacts[0].fname)!s}",
+        f"Successfully wrote 'should-work' to {(location / exp2.slug / exp2.artifacts[0].fname)!s}",
     )
     assert not project_location.is_file()
-    assert exp.artifacts[0].dirty  # Check we will write the artifact again
+    # Check we will write the artifact/previous experiment again
+    assert exp.dirty
+    assert exp2.artifacts[0].dirty
 
 
 def test_save_project_test_artifact_transaction_partial(tmp_path, caplog):

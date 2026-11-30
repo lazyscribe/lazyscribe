@@ -317,7 +317,7 @@ class Project:
                 if not isinstance(exp, ReadOnlyExperiment)
             ]
             written_: list[Artifact] = []
-            for exp in mutable_:
+            for idx, exp in enumerate(mutable_):
                 has_dirty_test_artifacts = any(
                     artifact.dirty for test in exp.tests for artifact in test.artifacts
                 )
@@ -337,8 +337,9 @@ class Project:
                         _write_artifact(artifact, exp.path, self.fs)
                         written_.append(artifact)
                     except SaveError as exc:
-                        for written_art_ in written_:
-                            written_art_.dirty = True
+                        # Reset the dirty flag for previous experiments and artifacts
+                        for written_out_ in [*written_, *mutable_[:idx]]:
+                            written_out_.dirty = True
                         raise exc
 
                 # Write test-level artifact data
@@ -356,8 +357,9 @@ class Project:
                             _write_artifact(artifact, test.path, self.fs, label="test")
                             written_.append(artifact)
                         except SaveError as exc:
-                            for written_art_ in written_:
-                                written_art_.dirty = True
+                            # Reset the dirty flag for previous experiments and artifacts
+                            for written_out_ in [*written_, *mutable_[:idx]]:
+                                written_out_.dirty = True
                             raise exc
 
                 if exp.dirty:
