@@ -278,7 +278,7 @@ class Test:
 
 
 @frozen
-class ReadOnlyTest(Test):
+class ReadOnlyTest(Test):  # ty: ignore[invalid-frozen-dataclass-subclass]
     """Immutable version of the test."""
 
     def __str__(self) -> str:
