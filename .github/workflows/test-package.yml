@@ -16,12 +16,12 @@ jobs:
         strategy:
             matrix:
                 python-version:
-                    - "3.10"
                     - "3.11"
                     - "3.12"
                     - "3.13"
                     - "3.14"
                     - "3.14t"
+                    - "3.15"
         steps:
             - uses: actions/checkout@v6
 
@@ -40,7 +40,7 @@ jobs:
               run: uv run ruff format . --check
 
             - name: Check static typing
-              run: uv run mypy lazyscribe
+              run: uv run ty check lazyscribe
 
             - name: Run unit testing
               run: uv run pytest tests --cov=lazyscribe/ --cov-report=xml

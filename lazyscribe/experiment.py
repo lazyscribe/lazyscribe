@@ -584,7 +584,7 @@ class Experiment:
 
 
 @frozen
-class ReadOnlyExperiment(Experiment):
+class ReadOnlyExperiment(Experiment):  # ty: ignore[invalid-frozen-dataclass-subclass]
     """Immutable version of an experiment."""
 
     def __str__(self) -> str:

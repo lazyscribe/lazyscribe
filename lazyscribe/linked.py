@@ -117,4 +117,4 @@ def merge(list1: Node, list2: Node) -> Node:
         current = current.next
     # Add non-empty list
     current.next = list1 or list2
-    return head.next  # type: ignore[return-value]
+    return head.next  # ty: ignore[invalid-explicit-return]

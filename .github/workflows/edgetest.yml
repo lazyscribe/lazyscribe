@@ -35,8 +35,8 @@ jobs:
           branch: edgetest-patch
           base: main
           delete-branch: true
-          title: 'upgrade(deps): update dependencies with edgetest'
-          commit-message: 'upgrade(deps): update dependencies with edgetest'
+          title: 'chore: update dependencies with edgetest'
+          commit-message: 'chore: update dependencies with edgetest'
           body: >
             Automated changes by [edgetest](https://github.com/edgetest-dev/run-edgetest-action) GitHub action
             and uv updating `uv.lock`.
