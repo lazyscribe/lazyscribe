@@ -16,10 +16,10 @@
 | lazyscribe/linked.py                 |       44 |        0 |    100% |           |
 | lazyscribe/project.py                |      212 |        7 |     97% |190, 192, 340-343, 379-387, 426 |
 | lazyscribe/registry.py               |       25 |        0 |    100% |           |
-| lazyscribe/release.py                |      193 |        5 |     97% |25, 88-89, 277, 279 |
+| lazyscribe/release.py                |      190 |        4 |     98% |82-83, 271, 273 |
 | lazyscribe/repository.py             |      228 |        6 |     97% |106, 572, 574, 651-653 |
 | lazyscribe/test.py                   |       66 |        2 |     97% |  160, 177 |
-| **TOTAL**                            | **1143** |   **24** | **98%** |           |
+| **TOTAL**                            | **1140** |   **23** | **98%** |           |
 
 
 ## Setup coverage badge
