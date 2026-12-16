@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import logging
 import os
-import sys
 import warnings
 from bisect import bisect
 from datetime import datetime
@@ -14,17 +13,12 @@ from operator import attrgetter
 from pathlib import Path
 from typing import Any, Literal
 
+import tomllib
 from attrs import Factory, define, field
 
 from lazyscribe._utils import utcnow
 from lazyscribe.exception import VersionNotFoundError
 from lazyscribe.repository import Repository
-
-# Conditional import of the tomli library
-if sys.version_info < (3, 11):
-    import tomli
-else:
-    import tomllib as tomli
 
 LOG = logging.getLogger(__name__)
 
@@ -535,7 +529,7 @@ def release_from_toml(cfg: str) -> None:
     cfg : str
         String contents of the configuration file
     """
-    cfg_data_ = tomli.loads(cfg)
+    cfg_data_ = tomllib.loads(cfg)
 
     try:
         curr_version_ = cfg_data_["project"]["version"]

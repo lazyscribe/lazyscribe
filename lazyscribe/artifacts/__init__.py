@@ -48,4 +48,4 @@ def _get_handler(alias: str) -> type[Artifact]:  # ruff: ignore[non-empty-init-m
                 f"No handler available with the name {alias} in `artifact_type` group."
             )
 
-    return mod  # type: ignore
+    return mod

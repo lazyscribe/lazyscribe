@@ -10,22 +10,10 @@ repos:
           # Run the formatter.
           - id: ruff-format
             types_or: [python, jupyter]
-    - repo: https://github.com/pre-commit/mirrors-mypy
-      rev: v2.4.1
+    - repo: https://github.com/astral-sh/ty-pre-commit
+      rev: v1.0.0
       hooks:
-          - id: mypy
-            exclude: (^docs\/|^lazyscribe\/^tests\/)
-            language_version: python3.12
-            pass_filenames: false
-            args:
-                [
-                    --namespace-packages,
-                    --explicit-package-bases,
-                    --ignore-missing-imports,
-                    --disallow-untyped-defs,
-                    --non-interactive,
-                    --install-types,
-                ]
+        - id: ty
     - repo: https://github.com/astral-sh/uv-pre-commit
       rev: 0.13.8
       hooks:
